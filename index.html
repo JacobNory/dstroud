@@ -31,6 +31,35 @@
       --sans: 'Geist', system-ui, sans-serif;
     }
 
+    [data-theme="dark"] {
+      --bg: #161512;
+      --bg1: #1e1c18;
+      --bg2: #0f0e0c;
+      --card: #1c1a16;
+      --border: #322f28;
+      --border2: #423e35;
+      --ink: #f2f0ea;
+      --muted: #a39d90;
+      --muted2: #726c60;
+      --accent: #f2764a;
+      --accent2: #5b8def;
+      --accent3: #34d399;
+      --accent-soft: #2c1c14;
+      --accent2-soft: #16233a;
+    }
+
+    [data-theme="dark"] body::before { opacity: .18; }
+    [data-theme="dark"] .chip.active { background: #10281c; border-color: #1f4a34; color: #6ee7b7; }
+    [data-theme="dark"] details[open] summary { background: #10281c; border-color: #1f4a34; color: #6ee7b7; }
+    [data-theme="dark"] .toolPill.hi { background: #2a1a10; border-color: #5c3a22; color: #fdba74; }
+    [data-theme="dark"] .toolPill.hi2 { background: #101d33; border-color: #26436e; color: #93c5fd; }
+    [data-theme="dark"] .toolPill.hi3 { background: #10281c; border-color: #1f4a34; color: #6ee7b7; }
+    [data-theme="dark"] .projTag.sql { background: #2a1a10; border-color: #5c3a22; color: #fdba74; }
+    [data-theme="dark"] .projTag.tableau { background: #101d33; border-color: #26436e; color: #93c5fd; }
+    [data-theme="dark"] .projTag.python { background: #10281c; border-color: #1f4a34; color: #6ee7b7; }
+    [data-theme="dark"] .eduBadge { background: #101d33; border-color: #26436e; color: #93c5fd; }
+    [data-theme="dark"] .field span { color: #93c5fd; }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
@@ -39,6 +68,7 @@
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
+      transition: background .25s ease, color .25s ease;
     }
 
     /* Subtle dot grid */
@@ -142,6 +172,23 @@
     .chip.active { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent3); animation: blink 2s ease infinite; }
     @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+
+    /* ── SUMMARY ── */
+    .summary {
+      margin-top: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius2);
+      box-shadow: 0 1px 0 #fff inset, 0 2px 12px rgba(0,0,0,.05);
+      padding: 18px 22px;
+      animation: fadeUp .5s .12s cubic-bezier(.16,1,.3,1) both;
+    }
+    .summary .sideTitle { margin-bottom: 8px; }
+    .summary p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
 
     /* ── LAYOUT ── */
     .layout {
@@ -408,6 +455,46 @@
     }
     .skillTag:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
+    /* ── VIDEO FACADE ── */
+    .videoCard {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg1);
+      padding: 16px;
+      transition: all .2s ease;
+    }
+    .videoCard:hover { background: var(--card); border-color: var(--border2); box-shadow: 0 4px 16px rgba(0,0,0,.07); }
+    .videoDesc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+    .videoFacade {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg2);
+    }
+    .videoFacade img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .videoFacade iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .videoPlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,.28);
+      transition: background .2s ease;
+    }
+    .videoFacade:hover .videoPlay { background: rgba(0,0,0,.4); }
+    .videoPlayBtn {
+      width: 62px; height: 62px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,.35);
+      transition: transform .2s ease;
+    }
+    .videoFacade:hover .videoPlayBtn { transform: scale(1.08); }
+    .videoPlayBtn svg { width: 22px; height: 22px; margin-left: 3px; fill: #fff; }
+
     /* ── DIVIDER LINE ── */
     .divider {
       border: none;
@@ -454,10 +541,11 @@
         <div class="avatar">DS</div>
         <div>
           <div class="name">Davis Stroud</div>
-          <div class="meta">Analytics &amp; BI Professional · (678) 650-3119</div>
+          <div class="meta">Business Intelligence &amp; RevOps Analyst · (678) 650-3119</div>
         </div>
       </div>
       <div class="actions">
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle dark mode">☾ Dark Mode</button>
         <a class="btn" href="mailto:dstroud97@gmail.com">✉ Email</a>
         <a class="btn" href="tel:+16786503119">✆ Call</a>
       </div>
@@ -469,6 +557,12 @@
       <div class="chip">Power BI · SQL · DAX</div>
       
       <div class="chip">BBA Finance · Georgia State</div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary">
+      <div class="sideTitle">// summary</div>
+      <p>Business Intelligence and RevOps Analyst with 3+ years of experience building Power BI dashboards, automating ETL and reporting workflows, and transforming CRM and operational data into actionable insights. Experienced with Power BI, Salesforce, SQL, Excel, Power Query, DAX, and relational data modeling to improve forecasting, pipeline visibility, and executive decision-making.</p>
     </div>
 
     <div class="layout">
@@ -544,7 +638,6 @@
             <span class="toolPill hi2">Power Query</span>
             <span class="toolPill hi">Tableau</span>
             <span class="toolPill hi3">Excel</span>
-            <span class="toolPill hi">Power Query</span>
             <span class="toolPill">SAP</span>
             <span class="toolPill">Blue Yonder</span>
           </div>
@@ -553,6 +646,7 @@
         <nav class="nav" aria-label="Resume sections">
           <a class="active" href="#experience">Experience</a>
           <a href="#projects">Projects</a>
+          <a href="#video">Video</a>
           <a href="#education">Education</a>
           <a href="#skills">Skills</a>
         </nav>
@@ -573,39 +667,19 @@
             <article class="expCard">
               <div class="roleAccent"></div>
               <div class="roleLine">
-                <span class="roleTitle">Sales & Business Intelligence Analyst</span>
-                <span class="roleOrg">Independent Consultant</span>
-              </div>
-              <div class="dates">September 2025 – Present</div>
-              <details>
-                <summary>View details</summary>
-                <ul>
-                  <li>Developed Power BI sales analytics dashboards integrating multi-source business data using Power Query, Excel, CRM exports, and ETL workflows to improve pipeline visibility, risk tracking, and revenue forecasting</li>
-                  <li>Built relational Power BI data models and custom DAX measures supporting pipeline analysis, KPI reporting, win-rate tracking, and sales performance analytics</li>
-                  <li>Designed executive-facing dashboard experiences tailored to sales and operations teams, translating business requirements into actionable reporting solutions and operational insights</li>
-                </ul>
-              </details>
-            </article>
-
-            <article class="expCard">
-              <div class="roleAccent"></div>
-              <div class="roleLine">
                 <span class="roleTitle">Assistant Account Executive (Sales Operations & BI Analyst)</span>
                 <span class="roleOrg">CSI Leasing</span>
               </div>
               <div class="dates">September 2024 – September 2025</div>
-              <details>
+              <details open>
                 <summary>View details</summary>
                 <ul>
-                  <li>Built and deployed Power BI business intelligence dashboards integrating Salesforce CRM, leasing datasets, and external market data to improve pipeline visibility, account prioritization, and sales forecasting</li>
-                  <li>Developed ETL workflows using Power Query to clean, transform, and standardize multi-source CRM and leasing data for executive reporting and dashboard automation</li>
-                  <li>Created relational data models and custom DAX calculations to support KPI reporting, weighted pipeline analysis, risk scoring, and account performance tracking</li>
+                  <li>Built and deployed Power BI dashboards integrating Salesforce CRM, leasing datasets, and external market data to improve pipeline visibility, account prioritization, and sales forecasting</li>
+                  <li>Built and automated Power Query ETL workflows integrating Salesforce, partner, and Dun & Bradstreet datasets, transforming and modeling 250,000+ records for executive dashboards and quarterly reporting used by 44 account executives, managers, and senior leaders</li>
                   <li>Unified 500K+ company records across internal and partner systems using DUNS-based entity matching, creating a centralized source of truth for CRM analytics and account targeting</li>
-                  <li>Developed relational data models, automated flagging logic, and KPI reporting workflows to identify historical leasing activity, partner relationships, and technology refresh cycles</li>
-                  <li>Queried, transformed, and analyzed Salesforce CRM data to generate targeted prospect lists aligned to end-of-lease timing, pipeline opportunities, and revenue operations initiatives</li>
-                  <li>Applied row-level security (RLS) and role-based access controls within Power BI environments to protect sensitive customer and financial data across stakeholders</li>
-                  <li>Delivered executive reporting and quarterly business insights to leadership teams, translating complex data analysis into actionable sales operations strategies and performance metrics</li>
-                  <li>Centralized account activity and pipeline reporting through Power BI and Excel dashboard automation, improving operational visibility and accelerating data-driven decision-making</li>
+                  <li>Created relational data models and custom DAX calculations for KPI reporting, weighted pipeline analysis, and risk scoring, streamlining account performance tracking and supporting data-driven decision-making</li>
+                  <li>Queried and transformed Salesforce CRM data to generate targeted prospect lists based on end-of-lease timing and pipeline opportunities, enabling sales teams to prioritize high-value accounts</li>
+                  <li>Applied row-level security (RLS) and role-based access controls in Power BI, limiting data access to authorized users and ensuring protection of sensitive customer and financial information across stakeholder groups</li>
                 </ul>
               </details>
             </article>
@@ -621,14 +695,11 @@
                 <summary>View details</summary>
                 <ul>
                   <li>Reduced backorders by approximately 12–18% through inventory optimization and replenishment planning initiatives supporting a $1B+ sales organization</li>
-                  <li>Utilized SAP, Blue Yonder, Salesforce, and Power BI to analyze inventory performance, improve fill rates, and optimize inventory days-on-hand metrics across multiple product categories</li>
-                  <li>Developed Power BI dashboards and automated reporting solutions to improve visibility into demand trends, inventory health, purchasing activity, and supply chain KPIs</li>
-                  <li>Built data visualizations and performance tracking reports used by leadership teams to monitor forecast accuracy, inventory movement, and operational efficiency</li>
-                  <li>Leveraged Power Query and Excel-based ETL processes to clean, transform, and standardize large operational datasets for inventory analysis and executive reporting</li>
-                  <li>Created custom reporting logic and analytical workflows to identify inventory risks, purchasing gaps, and replenishment inefficiencies across vendor channels</li>
-                  <li>Forecasted appliance category inventory positions and generated purchase orders based on vendor lead times, historical demand patterns, and sales projections</li>
-                  <li>Partnered cross-functionally with merchandising, supply chain, and sales operations teams to support inventory planning decisions and improve operational visibility</li>
-                  <li>Supported sales operations initiatives by leveraging Salesforce reporting and inventory analytics to improve order coordination and customer fulfillment performance</li>
+                  <li>Built Excel-based analytical and reporting workflows using Power Query, PivotTables, VLOOKUP, and INDEX/MATCH, which streamlined inventory performance analysis and enabled faster demand forecasting for replenishment decisions</li>
+                  <li>Utilized SAP and Blue Yonder to manage inventory planning and replenishment across appliance categories, analyzing demand, lead times, fill rates, and inventory days-on-hand, which improved stock-level accuracy and reduced excess inventory</li>
+                  <li>Developed Power BI dashboards and automated reporting solutions to monitor demand trends, inventory health, purchasing activity, forecast accuracy, and supply chain KPIs, providing real-time visibility that helped stakeholders act promptly on supply issues</li>
+                  <li>Forecasted inventory requirements and generated purchase orders based on historical demand, sales projections, vendor lead times, and current inventory positions, ensuring timely order placement and maintaining optimal stock levels</li>
+                  <li>Partnered cross-functionally with merchandising, supply chain, and sales teams, using SAP and Power Query to identify inventory risks, purchasing gaps, and replenishment opportunities across vendor channels, which improved inventory accuracy and reduced stockouts</li>
                 </ul>
               </details>
             </article>
@@ -640,12 +711,12 @@
                 <span class="roleOrg">Coloplast</span>
               </div>
               <div class="dates">July 2021 – October 2021</div>
-              <details>
+              <details open>
                 <summary>View details</summary>
                 <ul>
-                  <li>Identified and helped recover $8.8M in missing inventory through SQL-based warehouse data analysis and reporting improvements</li>
-                  <li>Developed Power BI dashboards and automated reporting solutions to support operational decision-making, inventory analysis, and KPI tracking across warehouse and supply chain operations</li>
-                  <li>Performed large-scale data analysis and data transformation using SQL, Excel, and Power Query to identify inventory discrepancies, reduce backorders, and improve operational efficiency</li>
+                  <li>Identified and helped recover $8.8M in missing inventory by analyzing warehouse and inventory data using SQL and Power BI, identifying discrepancies and supporting corrective action</li>
+                  <li>Analyzed inventory and operational data in Excel to investigate warehouse discrepancies, backorders, and inventory accuracy issues</li>
+                  <li>Supported business and supply chain analysis initiatives while gaining hands-on experience with SQL, Power BI, and warehouse data reporting</li>
                 </ul>
               </details>
             </article>
@@ -693,10 +764,30 @@
           </div>
         </section>
 
+        <!-- VIDEO -->
+        <section class="section" id="video">
+          <div class="sectionHeader">
+            <span class="sectionNum">03</span>
+            <h2 class="h2">Client Walkthrough</h2>
+          </div>
+
+          <div class="videoCard">
+            <div class="videoDesc">A short walkthrough I recorded for a client, explaining how to read and navigate a dashboard I built for them. It's a quick look at both the reporting and the communication side of the work.</div>
+            <div class="videoFacade" id="ytFacade" data-video-id="ImTXHvutNlQ" role="button" tabindex="0" aria-label="Play dashboard walkthrough video">
+              <img id="ytThumb" src="https://img.youtube.com/vi/ImTXHvutNlQ/hqdefault.jpg" alt="Dashboard walkthrough video thumbnail" loading="lazy">
+              <div class="videoPlay">
+                <div class="videoPlayBtn">
+                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- EDUCATION -->
         <section class="section" id="education">
           <div class="sectionHeader">
-            <span class="sectionNum">03</span>
+            <span class="sectionNum">04</span>
             <h2 class="h2">Education</h2>
           </div>
 
@@ -716,38 +807,42 @@
         <!-- SKILLS -->
         <section class="section" id="skills">
           <div class="sectionHeader">
-            <span class="sectionNum">04</span>
-            <h2 class="h2">Skills</h2>
+            <span class="sectionNum">05</span>
+            <h2 class="h2">Skills &amp; Certifications</h2>
           </div>
 
           <div class="skillsGrid">
             <div class="skillGroup">
-              <div class="skillGroupTitle">// BI & Reporting</div>
+              <div class="skillGroupTitle">// BI & Reporting Tools</div>
               <div class="skillTags">
-                <span class="skillTag">Power BI</span><span class="skillTag">Tableau</span><span class="skillTag">DAX</span>
-                <span class="skillTag">Excel</span><span class="skillTag">KPI Reporting</span><span class="skillTag">Pipeline Analytics</span>
-                <span class="skillTag">Executive Reporting</span><span class="skillTag">Dashboard Automation</span>
+                <span class="skillTag">Power BI</span><span class="skillTag">Tableau</span><span class="skillTag">Dashboard Development</span>
+                <span class="skillTag">Excel</span><span class="skillTag">Microsoft Office</span><span class="skillTag">KPI Reporting</span>
+                <span class="skillTag">Pipeline Analytics</span><span class="skillTag">Reporting Automation</span><span class="skillTag">Executive Reporting</span>
               </div>
             </div>
             <div class="skillGroup">
-              <div class="skillGroupTitle">// Data & Databases</div>
+              <div class="skillGroupTitle">// Databases & Query Languages</div>
               <div class="skillTags">
-                <span class="skillTag">SQL</span><span class="skillTag">Power Query</span><span class="skillTag">ETL</span>
-                <span class="skillTag">Data Modeling</span><span class="skillTag">Data Cleansing</span><span class="skillTag">Data Integration</span>
+                <span class="skillTag">SQL</span><span class="skillTag">Relational Databases</span><span class="skillTag">Power Query</span>
+                <span class="skillTag">DAX</span><span class="skillTag">ETL</span><span class="skillTag">Data Transformation</span>
+                <span class="skillTag">Data Cleansing</span><span class="skillTag">Data Integration</span>
               </div>
             </div>
             <div class="skillGroup">
-              <div class="skillGroupTitle">// Analytics & Modeling</div>
+              <div class="skillGroupTitle">// Data Analysis & Modeling</div>
               <div class="skillTags">
-                <span class="skillTag">Sales Analytics</span><span class="skillTag">Forecasting</span><span class="skillTag">CRM Analytics</span>
-                <span class="skillTag">Revenue Ops</span><span class="skillTag">Financial Analysis</span><span class="skillTag">Data Viz</span>
+                <span class="skillTag">Data Analysis</span><span class="skillTag">Data Visualization</span><span class="skillTag">Data Modeling</span>
+                <span class="skillTag">Financial Analysis</span><span class="skillTag">Forecasting</span><span class="skillTag">Sales Analytics</span>
+                <span class="skillTag">Business Analytics</span><span class="skillTag">KPI Development</span><span class="skillTag">CRM Analytics</span>
+                <span class="skillTag">Sales Operations</span><span class="skillTag">Revenue Operations</span>
               </div>
             </div>
             <div class="skillGroup">
               <div class="skillGroupTitle">// Enterprise & Supply Chain</div>
               <div class="skillTags">
-                <span class="skillTag">Salesforce</span><span class="skillTag">SAP</span><span class="skillTag">Blue Yonder</span>
-                <span class="skillTag">Inventory Forecasting</span><span class="skillTag">Demand Planning</span><span class="skillTag">Procurement</span>
+                <span class="skillTag">SAP</span><span class="skillTag">Salesforce</span><span class="skillTag">Blue Yonder</span>
+                <span class="skillTag">Inventory Forecasting</span><span class="skillTag">Demand Planning</span><span class="skillTag">Supply Chain Optimization</span>
+                <span class="skillTag">Inventory Rebalancing</span><span class="skillTag">Procurement Support</span><span class="skillTag">Vendor Coordination</span>
               </div>
             </div>
           </div>
@@ -780,6 +875,49 @@
   </div>
 
   <script>
+    // ── THEME TOGGLE ──
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = '☀ Light Mode';
+      } else {
+        root.removeAttribute('data-theme');
+        themeBtn.textContent = '☾ Dark Mode';
+      }
+    }
+
+    applyTheme(initialTheme);
+
+    themeBtn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      localStorage.setItem('theme', next);
+    });
+
+    // ── VIDEO FACADE (click-to-load, avoids loading YouTube JS on page load) ──
+    const ytFacade = document.getElementById('ytFacade');
+    function loadYouTube() {
+      const videoId = ytFacade.getAttribute('data-video-id');
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+      iframe.title = 'Dashboard walkthrough video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      ytFacade.innerHTML = '';
+      ytFacade.appendChild(iframe);
+    }
+    ytFacade.addEventListener('click', loadYouTube);
+    ytFacade.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); loadYouTube(); }
+    });
+
     const links = [...document.querySelectorAll('.nav a')];
     window.addEventListener('scroll', () => {
       const fromTop = window.scrollY + 140;
